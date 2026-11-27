@@ -37,10 +37,19 @@ export const Header = ({ location, navigation }: HeaderProps) => {
           {navigation.map((item) => {
             const [route] = item.href.split("#");
             const selected = !item.href.includes("#") && (pathname === route || pathname.startsWith(`${route}/`));
-            return (
-              <Link key={item.href} href={item.href} prefetch={false} aria-current={selected ? "page" : undefined} aria-label={item.label} className={classNames(styles.navLink, selected && styles.selected)}>
+            const linkClassName = classNames(styles.navLink, selected && styles.selected);
+            const content = (
+              <>
                 <span className={styles.navIcon} aria-hidden="true">{item.icon}</span>
                 <span className={styles.navLabel}>{item.label}</span>
+              </>
+            );
+
+            return item.href.startsWith("mailto:") ? (
+              <a key={item.href} href={item.href} aria-label={item.label} className={linkClassName}>{content}</a>
+            ) : (
+              <Link key={item.href} href={item.href} prefetch={false} aria-current={selected ? "page" : undefined} aria-label={item.label} className={linkClassName}>
+                {content}
               </Link>
             );
           })}

@@ -1,0 +1,106 @@
+[data-theme="dark"] {
+  --interaction-duration: var(--motion-duration-direct);
+
+  --interaction-radius: 1rem;
+  --interaction-target: 2.75rem;
+  --page-background: #050914;
+  --neutral-background-weak: #050914;
+  --neutral-background-medium: #0f1629;
+  --neutral-background-strong: #151d33;
+  --neutral-on-background-weak: #acb2c8;
+  --neutral-border-medium: rgba(172, 178, 200, 0.2);
+  --neutral-border-strong: rgba(172, 178, 200, 0.36);
+  --surface-background: rgba(15, 22, 41, 0.88);
+  --surface-border: rgba(172, 178, 200, 0.2);
+  --portfolio-surface: rgba(15, 22, 41, 0.82);
+  --portfolio-surface-raised: rgba(21, 29, 51, 0.94);
+  --portfolio-focus: #60e4fc;
+  --portfolio-nav: rgba(15, 22, 41, .76);
+  --portfolio-nav-shadow: 0 12px 35px rgba(0, 0, 0, .26);
+  --portfolio-control-shadow: 0 .65rem 1.8rem rgba(0, 0, 0, .2);
+  --portfolio-card-shadow: 0 1.25rem 3rem rgba(0, 0, 0, .2);
+  --portfolio-title-start: #ffffff;
+  --portfolio-title-middle: #d4fbfc;
+  --portfolio-title-accent: #82f1fc;
+  --portfolio-ambient: radial-gradient(circle, rgba(23, 192, 253, 0.11), rgba(90, 147, 252, 0.035) 45%, transparent 70%);
+}
+
+[data-theme="light"] {
+  --interaction-duration: var(--motion-duration-direct);
+
+  --interaction-radius: 1rem;
+  --interaction-target: 2.75rem;
+  --page-background: #f6f8fc;
+  --neutral-background-weak: #f6f8fc;
+  --neutral-background-medium: #edf1f7;
+  --neutral-background-strong: #e4eaf3;
+  --neutral-on-background-strong: #101827;
+  --neutral-on-background-weak: #526176;
+  --neutral-border-medium: rgba(15, 30, 50, .14);
+  --neutral-border-strong: rgba(15, 30, 50, .26);
+  --surface-background: rgba(255, 255, 255, .9);
+  --surface-border: rgba(15, 30, 50, .13);
+  --brand-on-background-medium: #00768b;
+  --brand-on-background-strong: #005b6d;
+  --brand-border-medium: rgba(0, 118, 139, .38);
+  --brand-border-strong: rgba(0, 91, 109, .58);
+  --brand-alpha-weak: rgba(0, 118, 139, .09);
+  --brand-solid-strong: #067d92;
+  --brand-on-solid-strong: #ffffff;
+  --portfolio-surface: rgba(255, 255, 255, .84);
+  --portfolio-surface-raised: rgba(255, 255, 255, .97);
+  --portfolio-focus: #006f83;
+  --portfolio-nav: rgba(255, 255, 255, .78);
+  --portfolio-nav-shadow: 0 12px 35px rgba(28, 49, 76, .14);
+  --portfolio-control-shadow: 0 .65rem 1.8rem rgba(28, 49, 76, .12);
+  --portfolio-card-shadow: 0 1.25rem 3rem rgba(28, 49, 76, .13);
+  --portfolio-title-start: #102033;
+  --portfolio-title-middle: #12647a;
+  --portfolio-title-accent: #008ca4;
+  --portfolio-ambient: radial-gradient(circle, rgba(0, 164, 190, .13), rgba(89, 140, 255, .055) 45%, transparent 70%);
+}
+
+html {
+  scroll-padding-top: 6rem;
+}
+
+body {
+  overflow-x: clip;
+  background: var(--page-background);
+  font-family: var(--font-family-body);
+  font-size: var(--type-body-m);
+  line-height: var(--type-leading-body);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color var(--motion-duration-direct) var(--motion-ease-direct), color var(--motion-duration-direct) var(--motion-ease-direct);
+}
+
+:where(p, article li, main li) {
+  max-width: var(--type-measure-body);
+}
+
+:where(code, pre, kbd, samp) {
+  font-family: var(--font-family-code);
+}
+
+:where(a, button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 2px solid var(--portfolio-focus);
+  outline-offset: 3px;
+}
+
+.ambient-motion {
+  position: fixed;
+  z-index: 0;
+  top: -12rem;
+  right: -10rem;
+  width: min(42rem, 70vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--portfolio-ambient);
+  pointer-events: none;
+  contain: strict;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-motion { animation: none; }
+}

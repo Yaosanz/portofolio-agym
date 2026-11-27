@@ -1,0 +1,69 @@
+.techStack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  margin-top: .35rem;
+}
+
+.caseStudyOverview {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--static-space-12);
+  margin: var(--static-space-8) 0 0;
+}
+
+.caseStudyOverview div {
+  min-width: 0;
+  padding: var(--static-space-12);
+  border: 1px solid var(--neutral-border-medium);
+  border-radius: var(--radius-m);
+  background: var(--neutral-alpha-weak);
+}
+
+.caseStudyOverview dt {
+  color: var(--neutral-on-background-weak);
+  font-size: .75rem;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+
+.caseStudyOverview dd {
+  margin: var(--static-space-4) 0 0;
+  overflow-wrap: anywhere;
+}
+
+.projectArticle {
+  width: 100%;
+  min-width: 0;
+}
+
+.projectArticle table {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+
+.projectArticle th,
+.projectArticle td {
+  padding: var(--static-space-8);
+  border: 1px solid var(--neutral-border-medium);
+  text-align: left;
+}
+
+.projectArticle img,
+.projectArticle video,
+.projectArticle svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.projectArticle pre {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+@media (max-width: 640px) {
+  .caseStudyOverview { grid-template-columns: 1fr; }
+}

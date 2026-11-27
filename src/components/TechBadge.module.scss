@@ -1,0 +1,46 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .48rem;
+  min-height: 2rem;
+  padding: .38rem .65rem;
+  border: 1px solid var(--neutral-border-medium);
+  border-radius: .65rem;
+  background: var(--portfolio-surface-raised);
+  color: var(--neutral-on-background-strong);
+  font-size: .78rem;
+  line-height: 1;
+  white-space: nowrap;
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.badge:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--tech-color) 42%, var(--neutral-border-medium));
+  box-shadow: 0 .55rem 1.4rem color-mix(in srgb, var(--tech-color) 10%, transparent);
+}
+
+.logo {
+  width: 1.05rem;
+  height: 1.05rem;
+  flex: 0 0 1.05rem;
+  color: var(--tech-color);
+}
+
+.compact {
+  min-height: 1.75rem;
+  gap: .36rem;
+  padding: .28rem .48rem;
+  border-radius: .52rem;
+  font-size: .71rem;
+}
+
+.compact .logo {
+  width: .9rem;
+  height: .9rem;
+  flex-basis: .9rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .badge { transition: none; }
+}

@@ -1,0 +1,13 @@
+.cursor { width: .08em; height: 1em; display: inline-block; margin-left: .12em; vertical-align: -.08em; background: currentColor; animation: blink .8s steps(1) infinite; }
+.carousel { width: min(100%, 27rem); max-width: 100%; min-width: 0; margin-top: 1.3rem; }
+.slide { min-height: 7rem; display: flex; flex-direction: column; justify-content: center; gap: .28rem; padding: 1rem 1.15rem; border: 1px solid var(--neutral-border-medium); border-radius: 1.1rem; background: linear-gradient(135deg, var(--portfolio-surface-raised), var(--portfolio-surface)); cursor: grab; touch-action: pan-y; user-select: none; }
+.slide:active { cursor: grabbing; }
+.slide span { color: var(--brand-on-background-medium); font-size: .66rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+.slide strong { color: var(--neutral-on-background-strong); font-size: 1.05rem; }
+.slide small { color: var(--neutral-on-background-weak); font-size: .78rem; }
+.carouselControls { display: flex; gap: .42rem; margin-top: .6rem; }
+.carouselControls button { width: 2.75rem; height: 2.75rem; display: grid; place-items: center; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.carouselControls button::before { width: 100%; height: .18rem; border-radius: 999px; background: var(--neutral-alpha-medium); content: ""; grid-area: 1 / 1; }
+.carouselControls button span { width: 100%; height: .18rem; z-index: 1; border-radius: 999px; background: var(--brand-solid-strong); grid-area: 1 / 1; }
+@keyframes blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }

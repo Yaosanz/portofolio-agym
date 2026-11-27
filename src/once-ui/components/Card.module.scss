@@ -1,0 +1,14 @@
+.card {
+    border-radius: var(--interaction-radius, inherit);
+    transition: transform var(--interaction-duration, 180ms) ease, background-color var(--interaction-duration, 180ms) ease, border-color var(--interaction-duration, 180ms) ease;
+
+    &:focus-within { border-color: var(--brand-border-medium); }
+}
+
+@media (hover: hover) {
+    .card:hover { background-color: var(--neutral-alpha-medium); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .card { transition: none; }
+}

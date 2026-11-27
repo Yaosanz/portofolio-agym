@@ -1,0 +1,61 @@
+.toggle {
+  min-height: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  padding: .45rem .7rem;
+  border: 1px solid var(--neutral-border-medium);
+  border-radius: 999px;
+  background: var(--portfolio-nav);
+  color: var(--neutral-on-background-strong);
+  box-shadow: var(--portfolio-control-shadow);
+  backdrop-filter: blur(16px) saturate(125%);
+  cursor: pointer;
+  transition: transform var(--motion-duration-direct) var(--motion-ease-direct), border-color var(--motion-duration-direct) var(--motion-ease-direct), background-color var(--motion-duration-direct) var(--motion-ease-direct);
+}
+
+.toggle:hover {
+  transform: translateY(-2px) rotate(-1deg);
+  border-color: var(--brand-border-medium);
+  background: var(--portfolio-surface-raised);
+}
+
+.icon {
+  width: 1.1rem;
+  height: 1.1rem;
+  display: grid;
+  place-items: center;
+  color: var(--brand-on-background-strong);
+}
+
+.icon svg {
+  width: 100%;
+  height: 100%;
+  transition: transform var(--motion-duration-spatial) var(--motion-ease-spatial);
+}
+
+.toggle:hover .icon svg {
+  transform: rotate(18deg) scale(1.08);
+}
+
+.label {
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+
+@media (max-width: 760px) {
+  .toggle {
+    position: static;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+  }
+
+  .label { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toggle, .icon svg { transition: none; }
+}

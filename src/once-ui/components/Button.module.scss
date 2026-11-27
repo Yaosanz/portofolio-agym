@@ -1,0 +1,130 @@
+.button {
+    display: flex;
+    align-items: center;
+    position: relative;
+    user-select: none;
+    padding: 0;
+    white-space: nowrap;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+    min-height: var(--interaction-target, var(--static-space-40));
+    transition: transform var(--interaction-duration, 180ms) ease, background-color var(--interaction-duration, 180ms) ease, border-color var(--interaction-duration, 180ms) ease, color var(--interaction-duration, 180ms) ease, box-shadow var(--interaction-duration, 180ms) ease;
+
+    &:hover, &:focus-visible {
+        z-index: 1;
+    }
+
+    &:active:not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"]) { transform: translateY(1px); }
+
+    &[aria-busy="true"] { cursor: progress; opacity: .76; }
+
+    &[aria-disabled="true"] { cursor: not-allowed; opacity: .58; }
+
+    &:disabled {
+        box-shadow: none;
+        background: var(--neutral-solid-weak);
+        color: var(--neutral-on-solid-weak);
+        border: none;
+        pointer-events: none;
+        cursor: not-allowed;
+    }
+}
+
+.primary {
+    box-shadow: inset 0 var(--solid-inset-distance) var(--solid-inset-size) var(--solid-inset-color-brand);
+    background: var(--brand-solid-medium);
+    border-style: solid;
+    border-width: var(--solid-border-width);
+    border-color: var(--solid-border-color-brand);
+    color: var(--brand-on-solid-strong);
+
+    &:hover, &:focus-visible {
+        background: var(--brand-solid-strong);
+    }
+}
+
+.secondary {
+    box-shadow: inset 0 var(--solid-inset-distance) var(--solid-inset-size) var(--solid-inset-color-neutral);
+    background: var(--neutral-background-medium);
+    border-style: solid;
+    border: 1px solid var(--neutral-border-medium);
+    color: var(--neutral-on-background-strong);
+
+    &:hover, &:focus-visible {
+        background: var(--neutral-background-strong);
+        border-color: var(--neutral-border-strong);
+    }
+}
+
+.tertiary {
+    background: var(--static-transparent);
+    color: var(--neutral-on-background-strong);
+    border: 1px solid var(--static-transparent);
+
+    &:hover, &:focus-visible {
+        border: 1px solid var(--neutral-border-medium);
+    }
+
+    &:disabled {
+        background: var(--static-transparent);
+        color: var(--neutral-on-background-weak);
+    }
+}
+
+.ghost {
+    border: none;
+    background: var(--static-transparent);
+    color: var(--neutral-on-background-medium);
+
+    &:hover, &:focus-visible {
+        color: var(--neutral-on-background-strong);
+    }
+}
+
+.danger {
+    box-shadow: inset 0 var(--solid-inset-distance) var(--solid-inset-size) var(--solid-inset-color-danger);
+    background: var(--danger-solid-medium);
+    border-style: solid;
+    border-width: var(--solid-border-width);
+    border-color: var(--solid-border-color-danger);
+    color: var(--danger-on-solid-strong);
+
+    &:hover, &:focus-visible {
+        background: var(--danger-solid-strong);
+    }
+}
+
+.s {
+    padding: var(--static-space-4) var(--static-space-8);
+    min-height: var(--static-space-32);
+    height: var(--static-space-32);
+    gap: var(--static-space-4);
+}
+
+.m {
+    padding: var(--static-space-8) var(--static-space-12);
+    min-height: var(--static-space-40);
+    height: var(--static-space-40);
+    gap: var(--static-space-4);
+}
+
+.l {
+    padding: var(--static-space-12) var(--static-space-20);
+    min-height: var(--static-space-48);
+    height: var(--static-space-48);
+    gap: var(--static-space-8);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .button { transition: none; }
+    .button:active { transform: none; }
+}
+
+@media (hover: none) {
+    .button:hover:not(:focus-visible) { transform: none; }
+    .primary:hover:not(:focus-visible) { background: var(--brand-solid-medium); }
+    .secondary:hover:not(:focus-visible) { background: var(--neutral-background-medium); border-color: var(--neutral-border-medium); }
+    .tertiary:hover:not(:focus-visible) { border-color: var(--static-transparent); }
+    .ghost:hover:not(:focus-visible) { color: var(--neutral-on-background-medium); }
+    .danger:hover:not(:focus-visible) { background: var(--danger-solid-medium); }
+}

@@ -1,0 +1,34 @@
+.loading {
+  width: min(100%, 68rem);
+  display: grid;
+  gap: 1rem;
+  padding: 3rem 0 5rem;
+}
+
+.eyebrow, .title, .copy, .media, .card {
+  overflow: hidden;
+  border: 1px solid var(--neutral-border-medium);
+  background: var(--portfolio-surface);
+  position: relative;
+}
+
+.eyebrow::after, .title::after, .copy::after, .media::after, .card::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: linear-gradient(100deg, transparent 15%, rgba(255, 255, 255, .07) 45%, transparent 75%);
+  transform: translateX(-100%);
+  animation: skeleton-sweep 1.5s ease-in-out infinite;
+}
+
+.eyebrow { width: 8rem; height: .8rem; border-radius: .4rem; }
+.title { width: min(42rem, 90%); height: clamp(4rem, 10vw, 7rem); border-radius: 1rem; }
+.copy { width: min(34rem, 80%); height: 1rem; border-radius: .5rem; }
+.media { height: min(44vw, 25rem); margin-top: 1.5rem; border-radius: 1.5rem; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1rem; }
+.card { height: 8rem; border-radius: 1rem; }
+
+@keyframes skeleton-sweep { to { transform: translateX(100%); } }
+
+@media (max-width: 640px) { .cards { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .eyebrow::after, .title::after, .copy::after, .media::after, .card::after { animation: none; } }

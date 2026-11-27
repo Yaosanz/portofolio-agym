@@ -1,0 +1,15 @@
+.pageTransition {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  animation: page-enter 420ms cubic-bezier(.2, .75, .25, 1) both;
+}
+
+@keyframes page-enter {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pageTransition { animation: none; }
+}

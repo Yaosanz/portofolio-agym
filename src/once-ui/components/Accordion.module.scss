@@ -1,0 +1,14 @@
+.accordion {
+    border-radius: var(--interaction-radius, inherit);
+    transition: background-color var(--interaction-duration, 180ms) ease;
+
+    &:focus-within { background: var(--neutral-alpha-weak); }
+}
+
+@media (hover: hover) {
+    .accordion:hover { background: var(--neutral-alpha-weak); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .accordion { transition: none; }
+}
